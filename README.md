@@ -8,7 +8,8 @@
 
 This repository provides the official public client manifests and companion agent skills for the hosted **Callmodels Remote MCP Server** (`https://mcp.callmodels.dev/mcp`). Connect once via browser OAuth 2.1—no API keys to copy, no local server dependencies to build, and no monthly subscriptions.
 
-- **Remote MCP Endpoint:** `https://mcp.callmodels.dev/mcp` (Streamable HTTP · OAuth 2.1 + PKCE S256)
+- **Official MCP Registry ID:** `dev.callmodels/mcp`
+- **Remote MCP Endpoint:** `https://mcp.callmodels.dev/mcp` (Streamable HTTP `2025-06-18` / `2025-03-26` · OAuth 2.1 + PKCE S256)
 - **Interactive Setup & Docs:** [callmodels.dev/mcp](https://callmodels.dev/mcp) · [callmodels.dev/docs/mcp](https://callmodels.dev/docs/mcp)
 - **Browser Web Studio (Zero-Config Fallback):** [callmodels.dev/models](https://callmodels.dev/models)
 
@@ -139,11 +140,11 @@ Connecting and calling read/upload/estimate tools (`get_balance`, `list_models`,
 | **Image** | **Google Nano Banana Pro** | Native 2K/4K studio visuals, sharp label text, 1–14 refs (`$0` ref fee) | `$0.0390 / img` (2K) |
 | **Image** | **Google Nano Banana 2.1** | Fast 1K–4K generation, 14 ratios incl. `4:1` & `8:1`, 1–14 refs included | `$0.0220 / img` (1K) |
 | **Image** | **OpenAI GPT Image 2.6** | `Flare` (speed, masks, GIFs) & `Sunburst` (4K studio typography) | `~$0.0139 / img` est. |
-| **Image** | **ByteDance Seedream 5.5** | Deterministic flat-rate photography & transparent PNG cutouts (`1.5K` = `1K` rate) | `$0.0200 / img` |
+| **Image** | **BytePlus Seedream 5.5** | Deterministic flat-rate photography & transparent PNG cutouts (`1.5K` = `1K` rate) | `$0.0200 / img` |
 | **Image** | **xAI Grok Imagine Image 2.0** | Cinematic lighting, mobile `9:19.5`/`9:20`, `n=1..10` batch variants | `$0.0375 / img` |
-| **Video** | **ByteDance Seedance 2.5** | 4–30s up to 4K across 6 modes (T2V, I2V, R2V, Edit, Extend, Draft) + audio | `$0.1264 / s` |
-| **Video** | **ByteDance Seedance 2.5 Flash** | High-speed 4–30s 480p/720p narrative clips with free synced audio | `$0.0830 / s` |
-| **Video** | **ByteDance Seedance 2.0** | `Fast` economy 480p/720p & `Standard` native `1080p` / `4k` (4–15s + audio) | `$0.0498 / s` |
+| **Video** | **BytePlus Seedance 2.5** | 4–30s up to 4K across 6 modes (T2V, I2V, R2V, Edit, Extend, Draft) + audio | `$0.1264 / s` |
+| **Video** | **BytePlus Seedance 2.5 Flash** | High-speed 4–30s 480p/720p narrative clips with free synced audio | `$0.0830 / s` |
+| **Video** | **BytePlus Seedance 2.0** | `Fast` economy 480p/720p & `Standard` native `1080p` / `4k` (4–15s + audio) | `$0.0498 / s` |
 | **Video** | **xAI Grok Imagine Video 1.5** | 1–15s clips with native synced audio & up to 14 ref images (`$0` ref fee) | `$0.0180 / s` |
 | **Video** | **Seedance 2.0 Mini / 1.0 Pro Fast** | Rapid storyboarding (`2.0 Mini` with audio; `1.0 Pro Fast` 2–12s silent) | `$0.0079–$0.0226 / s` |
 | **Audio** | **BytePlus Seed Audio 1.0** | Native 1–3 speaker podcast & drama dialogue (`@audio1..3`), 288 presets + WAV/MP3 cloning | `$0.0045 / s` (`5s` min) |
@@ -177,6 +178,7 @@ Full live rate schedule and interactive cost calculator: [callmodels.dev/pricing
 
 - **Website:** [https://callmodels.dev](https://callmodels.dev)
 - **MCP Guide (Machine-Readable):** [https://callmodels.dev/mcp-guide.md](https://callmodels.dev/mcp-guide.md)
+- **Hosted Skill Playbooks:** [callmodels-studio](https://callmodels.dev/skills/callmodels-studio/SKILL.md) · [podcast-and-drama-audio](https://callmodels.dev/skills/podcast-and-drama-audio/SKILL.md) · [product-visual-and-video](https://callmodels.dev/skills/product-visual-and-video/SKILL.md)
 - **Full LLM Context:** [https://callmodels.dev/llms-full.txt](https://callmodels.dev/llms-full.txt)
 - **Privacy & Terms:** [Privacy Policy](https://callmodels.dev/privacy) · [Terms of Service](https://callmodels.dev/terms)
 - **Support:** `support@callmodels.dev` · [callmodels.dev/contact](https://callmodels.dev/contact)

@@ -9,7 +9,7 @@ Use this skill when the user wants e-commerce hero photos, launch banners, ad cr
 
 ## Core Golden Rule: Approve a Cheap Still Frame Before Rendering Video
 
-Rendering a 2K studio image costs `$0.022–$0.039`, whereas rendering high-resolution video costs `$0.11–$1.50+`. **Never jump straight to expensive video when composition or packaging text isn't locked yet**—nail the hero still first, then zero-copy animate it!
+Rendering a 2K studio image costs a few cents, whereas rendering high-resolution video costs significantly more. **Never jump straight to video when composition or packaging text is not locked yet**—nail the hero still first, then zero-copy animate it!
 
 ## Step-by-Step Pipeline
 

@@ -26,7 +26,7 @@ Write crisp, spoken-style lines (1–1,500 characters per call) prefixed with `@
 ### Step 3: Optional Companion Assets (Ask Before Adding)
 Ask whether the user wants:
 - **Podcast / Drama Cover Art (`nano-banana-pro`, `1:1` 2K = `3.9 Credits` / `$0.0390`)**: Clean square show artwork with legible episode title typography.
-- **Instrumental Intro / Lo-Fi BGM (`suno-v6`, `instrumental: true` = `7.0 Credits` / `$0.0700`)**: Up to 2 full-length royalty-safe instrumental tracks per call.
+- **Instrumental Intro / Lo-Fi BGM (`suno-v6`, `instrumental: true` = `7 Credits` / `$0.0700`)**: Up to 2 full-length instrumental tracks per call.
 
 ### Step 4: Quote Total Cost & Generate After Approval
 1. Run `estimate_cost` (`0 Credits`) for `seed-audio-1.0` (and any requested cover/music task).

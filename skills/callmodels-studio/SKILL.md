@@ -5,7 +5,7 @@ description: Select the right commercial image, video, dialogue voiceover, voice
 
 # Callmodels Studio — Model Selection & Safe Execution Guide
 
-Use this skill whenever the user wants to generate or edit studio images, videos with sound, multi-speaker podcast/drama dialogue, cloned voiceovers, or full songs through the **Callmodels** MCP server (`https://mcp.callmodels.dev/mcp`).
+Use this skill whenever the user wants to generate or edit studio images, videos with sound, multi-speaker podcast/drama dialogue, cloned voiceovers, or full songs through the **Callmodels** MCP server (`https://mcp.callmodels.dev/mcp`, Registry ID: `dev.callmodels/mcp`).
 
 ## 1. Quick Model Picker (15 Curated Commercial Families)
 
@@ -15,24 +15,24 @@ Pick the model that matches the deliverable instead of guessing IDs. Call `get_m
 - **`nano-banana-pro`** (Google · `$0.0390` at 1K/2K, `$0.0580` at 4K): Best default for 2K/4K studio product photography, sharp packaging/poster text, and 1–14 reference image fusion (`$0` extra ref fee).
 - **`nano-banana-2.1`** (Google · `$0.0220` at 1K, `$0.0260` at 2K, `$0.0340` at 4K): Fast, economical everyday visuals, 1–14 zero-surcharge references, plus panoramic `4:1`, `8:1`, `1:4`, and `1:8` web ribbons.
 - **`gpt-image-2.6-sunburst` / `gpt-image-2.6-flare`** (OpenAI · metered tokens, from `~$0.0139` at 16:9 1K low): Choose `sunburst` for intricate studio typography/materials up to 4K; choose `flare` for high-speed iteration, `mask_url` inpainting, `background: "transparent"`, and animated `gif` output (up to 16 references).
-- **`seedream-5.5`** (ByteDance · `$0.0200` at 1K/1.5K, `$0.0350` at 2K): Deterministic flat-rate editorial photography and clean alpha-transparent PNG cutouts (`quality: "1.5K"` costs the same as `"1K"`).
+- **`seedream-5.5`** (BytePlus · `$0.0200` at 1K/1.5K, `$0.0350` at 2K): Deterministic flat-rate editorial photography and clean alpha-transparent PNG cutouts (`quality: "1.5K"` costs the same as `"1K"`).
 - **`grok-imagine-image-2.0`** (xAI · `$0.0375` at 1K low): Expressive cinematic lighting, mobile `9:19.5`/`9:20` ratios, and single-call batch exploration (`n = 1..10`).
 
 ### Video Generation, Editing & Extension
-- **`seedance-2.5-*`** (ByteDance · 6 modes, 4–30s or `duration: -1`, 480p–4K, free synced audio): Flagship multi-beat cinema narrative, first/last frame transitions (`image-to-video`), multimodal `reference-to-video`, `video-edit`, `video-extend`, and `draft-to-video`.
-- **`seedance-2.5-flash-*`** (ByteDance · 5 modes, 4–30s, 480p/720p, free synced audio): Faster, lower-cost 720p HD storytelling (`$0.0830/s` at 480p).
-- **`seedance-2.0-fast-*` / `seedance-2.0-*`** (ByteDance · 4–15s, free synced audio): Use `seedance-2.0-fast-*` (`$0.0498/s` at 480p) for everyday 480p/720p HD clips; switch to standard `seedance-2.0-*` when native `1080p` or lowercase `"4k"` mastering is required.
+- **`seedance-2.5-*`** (BytePlus · 6 modes, 4–30s or `duration: -1`, 480p–4K, free synced audio): Flagship multi-beat cinema narrative, first/last frame transitions (`image-to-video`), multimodal `reference-to-video`, `video-edit`, `video-extend`, and `draft-to-video`.
+- **`seedance-2.5-flash-*`** (BytePlus · 5 modes, 4–30s, 480p/720p, free synced audio): Faster, lower-cost 720p HD storytelling (`$0.0830/s` at 480p).
+- **`seedance-2.0-fast-*` / `seedance-2.0-*`** (BytePlus · 4–15s, free synced audio): Use `seedance-2.0-fast-*` (`$0.0498/s` at 480p) for everyday 480p/720p HD clips; switch to standard `seedance-2.0-*` when native `1080p` or lowercase `"4k"` mastering is required.
 - **`grok-imagine-video-1.5-*`** (xAI · 1–15s, 480p–1080p, free synced audio, from `$0.0180/s` at 480p): High-value 1–15s clips (supports crisp 1–3s micro-loops, 2-frame transitions, and up to 14 reference images at `$0` extra ref fee).
 - **`seedance-2.0-mini-*` & `seedance-1.0-pro-fast-*`**: Budget storyboard/testing tiers (`2.0-mini` includes synced audio from `$0.0226/s`; `1.0-pro-fast` renders 2–12s silent MP4s from `$0.0079/s`).
 
 ### Multi-Speaker Dialogue, Voice Cloning & Full-Song Music
 - **`seed-audio-1.0`** (BytePlus · `$0.0045/s` = `$0.270/min`, 5.0s min floor): Native 1–3 speaker podcast & short-drama dialogue in a single file using `@audio1`, `@audio2`, `@audio3` tags. Mix 288 preset voices (`get_model` lists curated preset IDs) with WAV/MP3 voice-clone clips (`<= 30s`), or pass 1 scene photo in `image_urls` for mood narration.
 - **`indextts-2.0`** (IndexTeam · `$0.0012/s` = `$0.072/min`, 5.0s min floor): Ultra-economical single-speaker zero-shot voice cloning from a `3–30s` uncompressed `.wav` sample with 9 decoupled emotion presets.
-- **`suno-v6` / `suno-v6-mini` / `suno-v6-wild`** (Suno · `$0.0700/call` standard, `$0.1400/call` Max): Returns up to **2 full-length MP3/M4A songs** (plus cover art, duration, and lyrics) per call (`$0.035/song` standard).
+- **`suno-v6` / `suno-v6-mini` / `suno-v6-wild`** (Suno · `$0.0700/call` standard, `$0.1400/call` Max): Returns up to **2 full-length MP3/M4A songs** (plus cover art, duration, and lyrics) per call.
 
 ## 2. Non-Negotiable Safety & Cost Workflow
 
-1. **Keyframes Before Expensive Video**: When a prompt involves product labels, characters, or complex composition, generate a 2K still image first (`~$0.02–$0.04`), show it to the user for approval, and pass its `https://files.callmodels.dev/task_...` URL straight into video `image_urls` (zero-copy, no re-upload).
+1. **Keyframes Before Expensive Video**: When a prompt involves product labels, characters, or complex composition, generate a 2K still image first, show it to the user for approval, and pass its `https://files.callmodels.dev/task_...` URL straight into video `image_urls` (zero-copy, no re-upload).
 2. **Upload Local Files via `prepare_upload` (`0 Credits`)**:
    - Never base64-encode local files into tool JSON.
    - **CLI / IDE**: Call `prepare_upload({ files: [{ file_name }] })`, execute `curl_command` (POSIX) or `powershell_command` (Windows `curl.exe`), and read `url` directly from stdout.
