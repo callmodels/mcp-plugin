@@ -1,0 +1,27 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.callmodels/mcp",
+  "title": "Callmodels",
+  "description": "4K images (Nano Banana), synced-audio video, Suno music & podcast dialogue. Pay as you go.",
+  "version": "1.0.0",
+  "websiteUrl": "https://callmodels.dev/mcp",
+  "repository": {
+    "url": "https://github.com/callmodels/mcp-plugin",
+    "source": "github"
+  },
+  "icons": [
+    {
+      "src": "https://callmodels.dev/brand/callmodels-icon.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "256x256"
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.callmodels.dev/mcp"
+    }
+  ]
+}

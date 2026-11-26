@@ -1,0 +1,25 @@
+{
+  "name": "callmodels",
+  "displayName": "Callmodels",
+  "version": "1.0.0",
+  "description": "Create 4K studio images, synced-audio video, two-speaker podcast dialogue, cloned voiceovers, and full Suno songs on one non-expiring pay-as-you-go balance ($10 min, $0 on failed runs).",
+  "author": {
+    "name": "Callmodels",
+    "url": "https://callmodels.dev"
+  },
+  "homepage": "https://callmodels.dev/mcp",
+  "repository": "https://github.com/callmodels/mcp-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "image",
+    "video",
+    "music",
+    "voiceover",
+    "podcast",
+    "nano-banana",
+    "seedance",
+    "suno",
+    "seed-audio"
+  ]
+}

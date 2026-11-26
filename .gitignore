@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.log
+*.pem
+*.key
+*.p8
+*.p12
+.env
+.env.*
+.mcp-publisher*
+node_modules/

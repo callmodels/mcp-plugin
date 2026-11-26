@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "callmodels",
+  "version": "1.0.0",
+  "description": "Generate 4K studio images, synced-audio video, two-speaker podcast dialogue, cloned voiceovers, and full Suno songs on one non-expiring pay-as-you-go balance. Zero-key OAuth 2.1 sign-in with upfront price quotes.",
+  "author": {
+    "name": "Callmodels",
+    "url": "https://callmodels.dev"
+  },
+  "homepage": "https://callmodels.dev/mcp",
+  "repository": "https://github.com/callmodels/mcp-plugin",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "image-generation",
+    "video-generation",
+    "music-generation",
+    "voice-cloning",
+    "podcast-generator",
+    "nano-banana",
+    "seedance",
+    "suno",
+    "seed-audio"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Callmodels",
+        "shortDescription": "Create 4K images, synced video, podcasts & Suno music — pay as you go",
+        "developerName": "Callmodels",
+        "category": "Productivity"
+      }
+    }
+  }
+}

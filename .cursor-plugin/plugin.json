@@ -1,0 +1,14 @@
+{
+  "name": "callmodels",
+  "displayName": "Callmodels",
+  "version": "1.0.0",
+  "description": "Create 4K studio images, synced-audio video, two-speaker podcast dialogue, cloned voiceovers, and full Suno songs via zero-key OAuth 2.1 with upfront price quotes.",
+  "author": {
+    "name": "Callmodels"
+  },
+  "homepage": "https://callmodels.dev/mcp",
+  "repository": "https://github.com/callmodels/mcp-plugin",
+  "license": "MIT",
+  "logo": "assets/callmodels-icon.png",
+  "mcpServers": "./.mcp.json"
+}

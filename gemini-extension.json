@@ -1,0 +1,22 @@
+{
+  "name": "callmodels",
+  "version": "1.0.0",
+  "description": "Run commercial image, synced-audio video, two-speaker podcast dialogue, voice cloning, and Suno music models inside Gemini CLI via Callmodels Remote MCP (OAuth 2.1, upfront price quotes, $0 on failed runs).",
+  "mcpServers": {
+    "callmodels": {
+      "httpUrl": "https://mcp.callmodels.dev/mcp",
+      "oauth": {
+        "enabled": true,
+        "scopes": [
+          "models:read",
+          "tasks:read",
+          "tasks:write",
+          "credits:read",
+          "uploads:write",
+          "offline_access"
+        ]
+      }
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}

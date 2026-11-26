@@ -1,0 +1,17 @@
+{
+  "name": "callmodels",
+  "owner": {
+    "name": "Callmodels",
+    "url": "https://callmodels.dev"
+  },
+  "metadata": {
+    "description": "Official Callmodels remote MCP connector and multi-model creative studio skills — 4K images, synced-audio video, two-speaker podcast dialogue, voice cloning, and full Suno songs on one pay-as-you-go balance."
+  },
+  "plugins": [
+    {
+      "name": "callmodels",
+      "source": "./",
+      "description": "Connect Callmodels Remote MCP via OAuth 2.1 (zero API keys) with upfront price quotes, dual-mode media uploads, and guided studio workflows."
+    }
+  ]
+}
