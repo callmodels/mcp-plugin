@@ -1,0 +1,53 @@
+{
+  "name": "nano-banana-3-mcp",
+  "version": "1.1.0",
+  "description": "Nano Banana 3 MCP server, OAuth 2.1 CLI & transparent PNG UI asset skill for Claude, Claude Code, Google Antigravity, Cursor & Codex (15 Free Starter Credits, no GCP card required).",
+  "type": "module",
+  "bin": {
+    "nano-banana-3-mcp": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/lib.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": {
+    "name": "Callmodels",
+    "email": "support@callmodels.dev",
+    "url": "https://callmodels.dev"
+  },
+  "homepage": "https://callmodels.dev/docs/integrations/claude",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/callmodels/mcp-plugin.git",
+    "directory": "packages/npm/nano-banana-3-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/callmodels/mcp-plugin/issues",
+    "email": "support@callmodels.dev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "nano-banana",
+    "nano-banana-3",
+    "nano-banana-mcp",
+    "claude",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "transparent-png",
+    "image-generation",
+    "8k-upscale",
+    "openrouter-alternative",
+    "callmodels"
+  ]
+}

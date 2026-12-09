@@ -1,0 +1,53 @@
+{
+  "name": "callmodels-mcp",
+  "version": "1.1.0",
+  "description": "Official Callmodels MCP CLI, OAuth 2.1 login & studio skills for Nano Banana 3 (8K & transparent PNG), 45s synced-audio video, 30-language video dubbing, voice cloning & Suno V6 music across Claude, Claude Code, Antigravity & Cursor.",
+  "type": "module",
+  "bin": {
+    "callmodels-mcp": "./bin/cli.mjs"
+  },
+  "exports": {
+    ".": "./src/lib.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "author": {
+    "name": "Callmodels",
+    "email": "support@callmodels.dev",
+    "url": "https://callmodels.dev"
+  },
+  "homepage": "https://callmodels.dev/mcp",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/callmodels/mcp-plugin.git",
+    "directory": "packages/npm/callmodels-mcp"
+  },
+  "bugs": {
+    "url": "https://github.com/callmodels/mcp-plugin/issues",
+    "email": "support@callmodels.dev"
+  },
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "callmodels",
+    "nano-banana-3",
+    "nano-banana",
+    "claude",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "transparent-png",
+    "video-generation",
+    "video-dubbing",
+    "suno",
+    "openrouter-alternative"
+  ]
+}

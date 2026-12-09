@@ -18,4 +18,5 @@ You have access to the **Callmodels Remote MCP** server (`https://mcp.callmodels
 4. **Safe Async Polling & Zero-Copy Chaining**:
    - Never re-call `generate_*` to check status (that creates a second billable job). Poll `get_task({ task_id })` (or up to 50 `task_ids` with `wait_seconds` up to 25s) until `completed` or `failed`.
    - Pass completed 30-day `https://files.callmodels.dev/task_...` URLs directly into downstream `image_urls`, `video_urls`, or `audio_urls` without downloading and re-uploading.
-   - When working inside a local project directory, save completed files to `./outputs/<suggested_filename>` via `curl -fsSL` (never send `Authorization` headers to `files.callmodels.dev`).
+   - When working inside a local project directory, save completed files to `./outputs/<suggested_filename>` (or `./public/` for frontend UI cutouts) via `curl -fsSL` (never send `Authorization` headers to `files.callmodels.dev`).
+   - On `nano-banana-3`, always request **1 isolated subject per call** (`background: "transparent"` adds `+0 Credits`; never ask it to split a UI into multiple layer files in one call). Author clean semantic `<svg>` / React components directly for flat UI icons, and use `npx -y @neplex/vectorizer` only when curve-tracing complex multi-color illustrations.

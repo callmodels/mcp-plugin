@@ -26,17 +26,19 @@ This repository provides the official public client manifests and companion agen
 
 ## Quick Setup by Client
 
-### 1. Claude (Web & Desktop)
+### 1. Claude (Web & Desktop — OAuth Connector + `.zip` Skill)
 
-Click to open Claude Connectors with the name and URL pre-filled, then approve via browser OAuth 2.1:
+Click to open Claude Connectors with the name and URL pre-filled, then approve via browser OAuth 2.1 (`15 Free Starter Credits` for eligible new Google accounts):
 
 - **[Add Callmodels to Claude](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Callmodels&connectorUrl=https%3A%2F%2Fmcp.callmodels.dev%2Fmcp)**
+- **Optional UI Asset Skill (`.zip`):** Download **[`nano-banana-ui-assets.zip`](https://callmodels.dev/skills/nano-banana-ui-assets/skill.zip)** and upload it under **Claude Settings -> Customize -> Skills -> Upload Skill** so Claude generates crisp transparent-background RGBA PNG UI icons and 8K cutouts automatically.
+- **Full Claude & Claude Code Guide:** [callmodels.dev/docs/integrations/claude](https://callmodels.dev/docs/integrations/claude)
 
 Or add manually under **Settings -> Connectors -> Add custom connector** with URL `https://mcp.callmodels.dev/mcp`.
 
-### 2. Claude Code (MCP + Studio Skills Bundle)
+### 2. Claude Code (MCP + 4 Studio Skills Bundle)
 
-Install the full plugin (adds both the remote MCP server and all 3 studio workflow skills):
+Install the full plugin (adds both the remote MCP server and all **4** studio workflow skills including `nano-banana-ui-assets`):
 
 ```text
 /plugin marketplace add callmodels/mcp-plugin
@@ -83,17 +85,15 @@ Or merge into `~/.cursor/mcp.json`:
 }
 ```
 
-### 6. Google Gemini CLI & Antigravity
+### 6. Google Antigravity & Gemini CLI
 
-Install as a native Gemini CLI extension:
+Install the native **Google Antigravity 2.0** plugin bundle (registers `mcp_config.json`, all 4 `skills/*/SKILL.md`, `rules/callmodels-mcp.md`, and 3 Nano Banana 3 starter prompt chips in one command):
 
 ```bash
-gemini extensions install https://github.com/callmodels/mcp-plugin
+agy plugin install https://github.com/callmodels/mcp-plugin
 ```
 
-*(Or register MCP-only via `gemini mcp add --transport http callmodels https://mcp.callmodels.dev/mcp`.)* Then run `/mcp auth callmodels` inside Gemini CLI to authorize via browser OAuth 2.1.
-
-For **Google Antigravity**, add `callmodels` to `~/.gemini/config/mcp_config.json` and click **Connect** in the MCP Servers panel:
+Or add `callmodels` directly to `~/.gemini/config/mcp_config.json` (both local Antigravity and cloud `antigravity.google` Remote Agent OAuth callbacks are pre-whitelisted) and click **Connect** in the MCP Servers panel:
 
 ```json
 {
@@ -103,6 +103,29 @@ For **Google Antigravity**, add `callmodels` to `~/.gemini/config/mcp_config.jso
     }
   }
 }
+```
+
+- **Full Antigravity Guide (Quota Wall, Native 8K & Production API):** [callmodels.dev/docs/integrations/antigravity](https://callmodels.dev/docs/integrations/antigravity)
+
+For **Google Gemini CLI**, install as a native extension:
+
+```bash
+gemini extensions install https://github.com/callmodels/mcp-plugin
+```
+
+*(Or register MCP-only via `gemini mcp add --transport http callmodels https://mcp.callmodels.dev/mcp`.)* Then run `/mcp auth callmodels` inside Gemini CLI to authorize via browser OAuth 2.1.
+
+### 7. Optional Local CLI Auto-Setup & Stdio OAuth 2.1 Bridge (`npx` / `uvx`)
+
+If you prefer a one-line local configurator or run a stdio-only MCP client, use the zero-dependency CLI packages (supports local loopback OAuth 2.1 `login` so starter-trial accounts never hit `402 trial_interactive_only`):
+
+```bash
+# Configure Claude, Claude Code, Cursor, Antigravity & Windsurf + install UI Asset Skill:
+npx -y nano-banana-3-mcp setup --client all --skill
+# (or via Python: uvx nano-banana-mcp setup --client all --skill)
+
+# Local loopback OAuth 2.1 login (claims 15 Free Starter Credits without a static sk- key):
+npx -y nano-banana-3-mcp login
 ```
 
 <details>
@@ -138,6 +161,7 @@ npx skills add callmodels/mcp-plugin -g -y
 | Skill | What It Teaches Your Assistant |
 | :--- | :--- |
 | **[`callmodels-studio`](skills/callmodels-studio/SKILL.md)** | 20-family (55 public ID) model selection guide, exact tiered Credit quoting (`estimate_cost` + `quote_token`), zero-base64 reference uploads, and zero-copy 30-day URL chaining. |
+| **[`nano-banana-ui-assets`](skills/nano-banana-ui-assets/SKILL.md)** ([`.zip`](https://callmodels.dev/skills/nano-banana-ui-assets/skill.zip)) | Frontend UI asset kit for Claude, Claude Code & Antigravity: isolated transparent RGBA PNG cutouts (`1 asset/call`, `background: "transparent"` `+$0`), `./public/` auto-save via `local_save_commands`, and clean semantic `<svg>` / React authoring. |
 | **[`podcast-and-drama-audio`](skills/podcast-and-drama-audio/SKILL.md)** | Produce 2–6 speaker podcasts and short-drama scenes on `Seed Audio 1.5` (up to 6 min / 6 voices + SRT/JSONL subtitles & built-in SFX/BGM) or `Seed Audio 1.0` (1–3 voices), paired with optional `Suno V6` BGM and `Nano Banana Pro` cover art. |
 | **[`product-visual-and-video`](skills/product-visual-and-video/SKILL.md)** | E-commerce & launch workflow: lock product typography or transparent-PNG / 8K masters on `Nano Banana 3` (`& 3 Upscale`) or `Nano Banana Pro`, then zero-copy animate into synced-audio `Happy Wan 1.0 / Prime`, `MAGI-2`, `Seedance 2.5`, or `Grok Imagine Video 1.5` video. |
 
@@ -170,7 +194,7 @@ Connecting and calling read/upload/estimate tools (`get_balance`, `list_models`,
 | **Audio** | **IndexTeam IndexTTS 2.0** | 1 | Zero-shot 24 kHz WAV voice cloning from 3–30s sample + 9 emotion presets | `$0.0012 / s` (`5s` min) |
 | **Music** | **Suno V6** (`v6` / `mini` / `wild`) | 3 | Up to **2 full vocal or instrumental songs** + cover art & lyrics per call | `$0.0700 / call` (`2 songs`) |
 
-Full live rate schedule and interactive cost calculator: [callmodels.dev/pricing](https://callmodels.dev/pricing)
+Full live rate schedule and interactive cost calculator: [callmodels.dev/pricing](https://callmodels.dev/pricing) · [Nano Banana 3 Pricing Calculator](https://callmodels.dev/models/nano-banana-3#pricing) · [0% Fee & CDN URL Comparison vs. OpenRouter](https://callmodels.dev/compare/openrouter-alternatives)
 
 ---
 
@@ -196,8 +220,9 @@ Full live rate schedule and interactive cost calculator: [callmodels.dev/pricing
 ## Links & Support
 
 - **Website:** [https://callmodels.dev](https://callmodels.dev)
+- **Integration Guides:** [Claude & Claude Code](https://callmodels.dev/docs/integrations/claude) · [Google Antigravity](https://callmodels.dev/docs/integrations/antigravity) · [OpenRouter Alternative & Fee Comparison](https://callmodels.dev/compare/openrouter-alternatives)
 - **MCP Guide (Machine-Readable):** [https://callmodels.dev/mcp-guide.md](https://callmodels.dev/mcp-guide.md)
-- **Hosted Skill Playbooks:** [callmodels-studio](https://callmodels.dev/skills/callmodels-studio/SKILL.md) · [podcast-and-drama-audio](https://callmodels.dev/skills/podcast-and-drama-audio/SKILL.md) · [product-visual-and-video](https://callmodels.dev/skills/product-visual-and-video/SKILL.md)
+- **Hosted Skill Playbooks:** [callmodels-studio](https://callmodels.dev/skills/callmodels-studio/SKILL.md) · [nano-banana-ui-assets](https://callmodels.dev/skills/nano-banana-ui-assets/SKILL.md) ([.zip](https://callmodels.dev/skills/nano-banana-ui-assets/skill.zip)) · [podcast-and-drama-audio](https://callmodels.dev/skills/podcast-and-drama-audio/SKILL.md) · [product-visual-and-video](https://callmodels.dev/skills/product-visual-and-video/SKILL.md)
 - **Full LLM Context:** [https://callmodels.dev/llms-full.txt](https://callmodels.dev/llms-full.txt)
 - **Privacy & Terms:** [Privacy Policy](https://callmodels.dev/privacy) · [Terms of Service](https://callmodels.dev/terms)
 - **Support:** `support@callmodels.dev` · [callmodels.dev/contact](https://callmodels.dev/contact)
