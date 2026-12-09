@@ -149,7 +149,7 @@ Connecting and calling read/upload/estimate tools (`get_balance`, `list_models`,
 
 | Modality | Model Family | IDs | Highlights | Starting Rate |
 | :--- | :--- | :---: | :--- | :--- |
-| **Image** | **Google Nano Banana 3** (`& 3 Upscale`) | 2 | 1K–8K studio generation, native transparent RGBA PNG (`+$0`), 15 ratios (`4:1`/`8:1`), 14 refs + `mask_url`; batch 1–14 image 2K/4K/8K upscaling | `$0.0500 / img` (1K) · Upscale `$0.0600` (2K) |
+| **Image** | **Google Nano Banana 3** (`& 3 Upscale`) | 2 | 1K–8K studio generation, native transparent RGBA PNG (`+$0`), 15 ratios (`4:1`/`8:1`), up to 14 combined refs/mask (`$0.0020/img`); batch 1–14 image 2K/4K/8K upscaling | `$0.0500 / img` (1K) · Upscale `$0.0600` (2K) |
 | **Image** | **Google Nano Banana Pro** | 1 | Native 1K/2K/4K studio visuals, sharp label text, 1–14 refs (`$0` ref fee) | `$0.0390 / img` (1K/2K) |
 | **Image** | **Google Nano Banana 2.1** | 1 | Fast 1K–4K generation, 14 ratios incl. `4:1` & `8:1`, 1–14 refs included | `$0.0220 / img` (1K) |
 | **Image** | **OpenAI GPT Image 2.6 Flare** | 1 | Fast token-metered generation, `mask_url` inpainting, transparent PNG & animated GIFs (up to 16 refs) | `~$0.0139 / img` est. |
@@ -164,7 +164,7 @@ Connecting and calling read/upload/estimate tools (`get_balance`, `list_models`,
 | **Video** | **BytePlus Seedance 2.0** (`Fast` & `Standard`) | 6 | `Fast` economy 480p/720p & `Standard` native `1080p` / `4k` (4–15s + synced audio) | `$0.0498 / s` (Fast 480p) |
 | **Video** | **xAI Grok Imagine Video 1.5** | 3 | 1–15s clips with native synced audio & up to 14 ref images (`$0` ref fee) | `$0.0180 / s` (480p) |
 | **Video** | **BytePlus Seedance 2.0 Mini** | 3 | Fast storyboard & preview clips (4–15s) with synced audio across T2V, I2V & R2V | `$0.0226 / s` (480p) |
-| **Video** | **BytePlus Seedance 1.0 Pro Fast** | 2 | Lightweight 2–12s silent T2V & I2V storyboarding and layout testing | `$0.0110 / s` |
+| **Video** | **BytePlus Seedance 1.0 Pro Fast** | 2 | Lightweight 2–12s silent T2V & I2V storyboarding and layout testing | `$0.0110 / s` (480p) |
 | **Audio** | **BytePlus Seed Audio 1.5** (4-Mode Suite) | 4 | Up to 6-min / 6-voice speech+SFX+BGM & SRT/JSONL (`$0.0015/s`), video-to-audio (`$0.0090/s`), 30-lang video dubbing (`$0.0060/s`) & 6-stem split (`$0.0005/s/stem`) | `$0.0015 / s` (Speech) |
 | **Audio** | **BytePlus Seed Audio 1.0** | 1 | Native 1–3 speaker podcast & drama dialogue (`@audio1..3`), 288 presets + WAV/MP3 cloning | `$0.0045 / s` (`5s` min) |
 | **Audio** | **IndexTeam IndexTTS 2.0** | 1 | Zero-shot 24 kHz WAV voice cloning from 3–30s sample + 9 emotion presets | `$0.0012 / s` (`5s` min) |
