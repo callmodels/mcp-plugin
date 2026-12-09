@@ -3,7 +3,7 @@ set -euo pipefail
 
 # Build, test, and (only when --publish is explicitly passed after npm/PyPI login) publish:
 #   - npm  : nano-banana-3-mcp, callmodels-mcp
-#   - PyPI : nano-banana-mcp, nano-banana-3-mcp
+#   - PyPI : callmodels-mcp, nano-banana-3-mcp
 #
 # Usage:
 #   ./scripts/publish-packages.sh              # Dry-run: runs tests + builds tarballs/wheels into dist/
@@ -14,8 +14,8 @@ MODE="${1:---dry-run}"
 
 echo "==> [1/4] Syncing shared runtime & building 4 official .zip Skill bundles..."
 cp "$ROOT_DIR/packages/npm/nano-banana-3-mcp/src/lib.mjs" "$ROOT_DIR/packages/npm/callmodels-mcp/src/lib.mjs"
-sed 's/package_bin="nano-banana-mcp"/package_bin="nano-banana-3-mcp"/g' \
-  "$ROOT_DIR/packages/pypi/nano-banana-mcp/src/nano_banana_mcp/cli.py" \
+sed 's/^DEFAULT_PACKAGE_BIN = "callmodels-mcp"/DEFAULT_PACKAGE_BIN = "nano-banana-3-mcp"/' \
+  "$ROOT_DIR/packages/pypi/callmodels-mcp/src/nano_banana_mcp/cli.py" \
   > "$ROOT_DIR/packages/pypi/nano-banana-3-mcp/src/nano_banana_3_mcp/cli.py"
 node "$ROOT_DIR/scripts/build-skill-zips.mjs"
 
@@ -31,7 +31,7 @@ for pkg in nano-banana-3-mcp callmodels-mcp; do
   (cd "$ROOT_DIR/packages/npm/$pkg" && npm pack --pack-destination "$ROOT_DIR/dist/npm")
 done
 
-for pypkg in nano-banana-mcp nano-banana-3-mcp; do
+for pypkg in callmodels-mcp nano-banana-3-mcp; do
   uv build "$ROOT_DIR/packages/pypi/$pypkg" --out-dir "$ROOT_DIR/dist/pypi"
 done
 
@@ -71,4 +71,4 @@ done
 # Pin the real PyPI upload endpoint: this machine sets UV_DEFAULT_INDEX to a
 # mainland mirror, and publishing must never be redirected by mirror config.
 uv publish --publish-url https://upload.pypi.org/legacy/ "$ROOT_DIR/dist/pypi/"*
-echo "Successfully published nano-banana-3-mcp & callmodels-mcp to npm, and nano-banana-mcp & nano-banana-3-mcp to PyPI!"
+echo "Successfully published nano-banana-3-mcp & callmodels-mcp to npm, and callmodels-mcp & nano-banana-3-mcp to PyPI!"

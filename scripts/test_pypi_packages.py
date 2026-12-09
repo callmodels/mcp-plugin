@@ -18,7 +18,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(ROOT / "packages" / "pypi" / "nano-banana-mcp" / "src"))
+sys.path.insert(0, str(ROOT / "packages" / "pypi" / "callmodels-mcp" / "src"))
 sys.path.insert(0, str(ROOT / "packages" / "pypi" / "nano-banana-3-mcp" / "src"))
 
 from nano_banana_mcp import cli as nb_cli  # noqa: E402
@@ -237,7 +237,7 @@ class PyPiMcpPackageTests(unittest.TestCase):
                 )
                 assert trial_res is not None
                 self.assertIn("trial_interactive_only", trial_res["error"]["message"])
-                self.assertIn("uvx nano-banana-mcp login", trial_res["error"]["message"])
+                self.assertIn("uvx callmodels-mcp login", trial_res["error"]["message"])
 
                 # 3. Full loopback OAuth 2.1 + PKCE S256 login
                 def simulate_browser(url: str) -> None:

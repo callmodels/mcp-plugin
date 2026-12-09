@@ -5,6 +5,18 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 
+// Each published package self-identifies from its own package.json, so the same
+// runtime can be shipped as nano-banana-3-mcp or callmodels-mcp without edits.
+const SELF_PACKAGE_NAME = (() => {
+  try {
+    const pkgPath = new URL('../package.json', import.meta.url);
+    const parsed = JSON.parse(fs.readFileSync(pkgPath, 'utf8'));
+    return typeof parsed.name === 'string' && parsed.name ? parsed.name : 'callmodels-mcp';
+  } catch {
+    return 'callmodels-mcp';
+  }
+})();
+
 export const DEFAULT_MCP_ISSUER = 'https://mcp.callmodels.dev';
 export const DEFAULT_SITE_ORIGIN = 'https://callmodels.dev';
 export const DEFAULT_OAUTH_SCOPES =
@@ -423,7 +435,7 @@ export async function runSetupCommand(options = {}) {
   const mcpUrl = resolveMcpEndpoint(resolveIssuer(options.issuer, options.env));
   const useStdio = Boolean(options.stdio);
   const installSkill = options.skill !== false;
-  const packageBin = options.packageBin || 'nano-banana-3-mcp';
+  const packageBin = options.packageBin || SELF_PACKAGE_NAME;
   const fetchFn = options.fetchFn || globalThis.fetch;
   const platform = options.platform || process.platform;
 
@@ -631,7 +643,7 @@ export async function forwardJsonRpcToRemote(msg, options = {}) {
   const env = options.env || process.env;
   const credPath = options.credPath || resolveCredentialsPath(env, options.homeDir);
   const fetchFn = options.fetchFn || globalThis.fetch;
-  const packageBin = options.packageBin || 'nano-banana-3-mcp';
+  const packageBin = options.packageBin || SELF_PACKAGE_NAME;
   const isBatch = Array.isArray(msg);
   if (isBatch && msg.length === 0) {
     return {

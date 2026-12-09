@@ -3,9 +3,9 @@ requires = ["hatchling>=1.21.0"]
 build-backend = "hatchling.build"
 
 [project]
-name = "nano-banana-mcp"
-version = "1.1.0"
-description = "Nano Banana 3 MCP server, OAuth 2.1 CLI & transparent PNG UI asset skill for Claude, Claude Code, Google Antigravity, Cursor & Codex (15 Free Starter Credits, no GCP card required)."
+name = "callmodels-mcp"
+version = "1.1.1"
+description = "Callmodels MCP server & OAuth 2.1 CLI: Nano Banana 3 8K/transparent PNG, 45s video, dubbing, podcasts and Suno music for Claude, Claude Code, Antigravity, Cursor & Codex (15 Free Starter Credits)."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.10"
@@ -17,7 +17,7 @@ keywords = [
   "model-context-protocol",
   "nano-banana",
   "nano-banana-3",
-  "nano-banana-mcp",
+  "callmodels-mcp",
   "claude",
   "claude-code",
   "antigravity",
@@ -47,12 +47,12 @@ Homepage = "https://callmodels.dev/docs/integrations/claude"
 "Claude & Claude Code Guide" = "https://callmodels.dev/docs/integrations/claude"
 "Google Antigravity Plugin" = "https://callmodels.dev/docs/integrations/antigravity"
 "Nano Banana 3 Pricing Calculator" = "https://callmodels.dev/models/nano-banana-3#pricing"
-"OpenRouter Alternative & Fee Comparison" = "https://callmodels.dev/compare/openrouter-alternatives"
+"OpenRouter Alternative & Fees" = "https://callmodels.dev/compare/openrouter-alternatives"
 Repository = "https://github.com/callmodels/mcp-plugin"
 Issues = "https://github.com/callmodels/mcp-plugin/issues"
 
 [project.scripts]
-nano-banana-mcp = "nano_banana_mcp.cli:main"
+callmodels-mcp = "nano_banana_mcp.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/nano_banana_mcp"]

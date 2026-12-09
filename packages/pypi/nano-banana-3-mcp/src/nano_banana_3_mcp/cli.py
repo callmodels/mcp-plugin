@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Callable
 
+DEFAULT_PACKAGE_BIN = "nano-banana-3-mcp"
+
 DEFAULT_MCP_ISSUER = "https://mcp.callmodels.dev"
 DEFAULT_OAUTH_SCOPES = "models:read tasks:read tasks:write credits:read uploads:write"
 SUPPORTED_PROTOCOL_VERSIONS = ["2025-06-18", "2025-03-26", "2024-11-05"]
@@ -450,7 +452,7 @@ def run_setup_command(
     home_dir: Path | None = None,
     issuer: str | None = None,
     env: dict[str, str] | None = None,
-    package_bin: str = "nano-banana-mcp",
+    package_bin: str = DEFAULT_PACKAGE_BIN,
 ) -> dict[str, Any]:
     normalized = client.lower().strip()
     valid = {
@@ -666,7 +668,7 @@ def forward_json_rpc_to_remote(
     cred_path: Path | None = None,
     home_dir: Path | None = None,
     env: dict[str, str] | None = None,
-    package_bin: str = "nano-banana-mcp",
+    package_bin: str = DEFAULT_PACKAGE_BIN,
     no_browser: bool = False,
     on_authorize_url: Callable[[str], None] | None = None,
     on_tools_unlocked: Callable[[], None] | None = None,
@@ -886,7 +888,7 @@ def forward_json_rpc_to_remote(
 
 def run_stdio_bridge(
     issuer: str | None = None,
-    package_bin: str = "nano-banana-mcp",
+    package_bin: str = DEFAULT_PACKAGE_BIN,
     in_stream: Any | None = None,
     out_stream: Any | None = None,
     cred_path: Path | None = None,
@@ -960,7 +962,7 @@ def run_stdio_bridge(
             write_frame(reply)
 
 
-def run_cli(argv: list[str] | None = None, package_bin: str = "nano-banana-mcp") -> int:
+def run_cli(argv: list[str] | None = None, package_bin: str = DEFAULT_PACKAGE_BIN) -> int:
     args_list = list(sys.argv[1:] if argv is None else argv)
 
     parser = argparse.ArgumentParser(
@@ -1119,7 +1121,7 @@ def run_cli(argv: list[str] | None = None, package_bin: str = "nano-banana-mcp")
 
 
 def main() -> None:
-    raise SystemExit(run_cli(package_bin="nano-banana-3-mcp"))
+    raise SystemExit(run_cli(package_bin="nano-banana-mcp"))
 
 
 if __name__ == "__main__":
