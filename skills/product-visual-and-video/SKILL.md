@@ -18,14 +18,16 @@ If the user has 1–14 product packshots, logo plates, or lighting references:
 1. Check aspect ratio/dimensions guidelines (`JPG/PNG/WebP`, avoid extreme `> 6:1` tall screenshots—crop locally first if needed).
 2. Call `prepare_upload` (`0 Credits`): run `curl_command` / `powershell_command` in CLI/IDE, or share `upload_page_url` in web chat and call `get_upload` to get verified 24h `https://files.callmodels.dev/uploads/...` URLs.
 
-### Step 2: Lock the Hero Keyframe (`nano-banana-pro` or `gpt-image-2.6-sunburst`)
-1. Default to **`nano-banana-pro`** (`2K` flat `3.9 Credits` / `$0.0390`, `4K` flat `5.8 Credits` / `$0.0580`, 1–14 reference images included at `$0` extra fee) for crisp product labels, glass/metal reflections, and commercial lighting; use **`nano-banana-2.1`** if panoramic `4:1` / `8:1` web banners are needed.
+### Step 2: Lock the Hero Keyframe (`nano-banana-3`, `nano-banana-pro`, or `gpt-image-2.6-sunburst`)
+1. Choose **`nano-banana-3`** when you need native transparent-background RGBA PNG cutouts (`background: "transparent"`, `+$0`), native `8K` print masters, or batch `2K`/`4K`/`8K` upscaling (`nano-banana-3-upscale`). Default to **`nano-banana-pro`** (`2K` flat `3.9 Credits` / `$0.0390`, `4K` flat `5.8 Credits` / `$0.0580`, 1–14 reference images included at `$0` extra fee) for lower-cost commercial posters and sharp product labels; use **`nano-banana-2.1`** for budget panoramic `4:1` / `8:1` web banners.
 2. Call `get_model` -> `estimate_cost` (`0 Credits`), show the exact quote to the user, and wait for approval.
 3. Call `generate_image` with `quote_token`, display the completed preview inline (`![Hero preview](url)`), and confirm the user is happy with the product geometry and text before moving to video.
 
 ### Step 3: Zero-Copy Animate into Synced-Audio Video
 Once the hero frame is approved, pass its `https://files.callmodels.dev/task_...` URL **directly** into `image_urls` (never download and re-upload):
 - **Fast, high-value 5–10s commercial spot with sound**: Choose **`grok-imagine-video-1.5-image-to-video`** (`720p` = `$0.0350/s`, `1080p` = `$0.0620/s` for single-frame I2V; native audio included automatically—do NOT pass `generate_audio`).
+- **Long-take 2–45s story ad, video edit, or clip extension**: Choose **`happy-wan-1.0-image-to-video`** (`$0.054–$0.216/s`) or flagship **`happy-wan-1.0-prime-image-to-video`** (`$0.081–$0.324/s`, input videos billed at 0.6× on R2V/Edit/Extend).
+- **1080p long-take commercial with synced dialogue or multimodal video/audio refs**: Choose **`magi-2-image-to-video`** or **`magi-2-reference-to-video`** (`4–30s`, flat `$0.100/s` with `$0` surcharge on up to 10 images + 5 videos + 5 audio clips).
 - **Cinematic 5–30s multi-beat camera movement, start+end frame transition, or 4K master**: Choose **`seedance-2.5-image-to-video`** (or `seedance-2.0-fast-image-to-video` for budget 720p HD), keeping `aspect_ratio: "adaptive"` and `generate_audio: true` (`$0` audio surcharge).
 
 ### Step 4: Quote, Render & Deliver

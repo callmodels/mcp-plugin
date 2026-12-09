@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "callmodels",
-  "version": "1.0.0",
-  "description": "Generate 4K studio images, synced-audio video, two-speaker podcast dialogue, cloned voiceovers, and full Suno songs on one non-expiring pay-as-you-go balance. Zero-key OAuth 2.1 sign-in with upfront price quotes.",
+  "version": "1.1.0",
+  "description": "Generate 8K & transparent PNG studio images, up to 45s synced-audio video, video scoring & 30-language dubbing, multi-speaker podcasts, cloned voiceovers, and full Suno songs on one non-expiring pay-as-you-go balance. Zero-key OAuth 2.1 sign-in (15 Free Starter Credits) with upfront price quotes.",
   "author": {
     "name": "Callmodels",
     "url": "https://callmodels.dev"
@@ -19,14 +19,18 @@
     "podcast-generator",
     "nano-banana",
     "seedance",
+    "happy-wan",
+    "magi-2",
     "suno",
-    "seed-audio"
+    "seed-audio",
+    "video-dubbing",
+    "upscale"
   ],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Callmodels",
-        "shortDescription": "Create 4K images, synced video, podcasts & Suno music — pay as you go",
+        "shortDescription": "8K images, 45s synced video, dubbing, podcasts & Suno music",
         "developerName": "Callmodels",
         "category": "Productivity"
       }

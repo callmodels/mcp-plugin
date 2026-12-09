@@ -1,15 +1,15 @@
 ---
 name: podcast-and-drama-audio
-description: Produce cohesive 2–3 speaker AI podcasts, explainer conversations, and short-drama dialogues using Callmodels Seed Audio 1.0, optional Suno V6 intro music, and Nano Banana Pro cover art.
+description: Produce cohesive multi-speaker AI podcasts, explainer conversations, and short-drama dialogues using Callmodels Seed Audio 1.5 (up to 6 min / 6 speakers + SRT subtitles) or Seed Audio 1.0, optional Suno V6 intro music, and Nano Banana Pro cover art.
 ---
 
 # Two-Speaker Podcast & Multi-Role Drama Audio Workflow
 
-Use this skill when the user wants to turn an article, topic, product brief, or story script into a natural **2-speaker podcast**, **explainer dialogue**, or **multi-character short drama**—optionally bundled with custom intro/BGM music and episode cover art.
+Use this skill when the user wants to turn an article, topic, product brief, or story script into a natural **2–6 speaker podcast**, **explainer dialogue**, or **multi-character short drama**—optionally bundled with synced SRT/JSONL subtitles, custom intro/BGM music, and episode cover art.
 
 ## Why This Workflow Works Without Audio Editing Software
 
-`seed-audio-1.0` synthesizes 1 to 3 distinct speakers in **one continuous MP3 or 48 kHz WAV file** (up to 120s / 1,500 chars per segment) with natural conversational turn-taking, breathing, and laughter—eliminating robotic sentence-by-sentence stitching for short episodes.
+Choose **`seed-audio-1.5`** (`$0.090/min`, whole-second billing, up to **6 minutes / 360s** and **6 voices** via `audio_urls`, with optional `subtitles: true` SRT/JSONL export and built-in scene SFX/BGM) for longer or scored episodes, or **`seed-audio-1.0`** (`$0.270/min`, up to 120s / 3 voices via `audio_references`) for quick lightweight conversations.
 
 ## Step-by-Step Director Playbook
 

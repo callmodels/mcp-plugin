@@ -1,8 +1,8 @@
 {
   "name": "callmodels",
   "displayName": "Callmodels",
-  "version": "1.0.0",
-  "description": "Create 4K studio images, synced-audio video, two-speaker podcast dialogue, cloned voiceovers, and full Suno songs on one non-expiring pay-as-you-go balance ($10 min, $0 on failed runs).",
+  "version": "1.1.0",
+  "description": "Create 8K & transparent PNG studio images, up to 45s synced-audio video, video scoring & 30-language dubbing, multi-speaker podcasts, cloned voiceovers, and full Suno songs on one non-expiring pay-as-you-go balance (15 Free Starter Credits on OAuth connect, $10 min top-up, $0 on failed runs).",
   "author": {
     "name": "Callmodels",
     "url": "https://callmodels.dev"
@@ -19,7 +19,11 @@
     "podcast",
     "nano-banana",
     "seedance",
+    "happy-wan",
+    "magi-2",
     "suno",
-    "seed-audio"
+    "seed-audio",
+    "video-dubbing",
+    "upscale"
   ]
 }

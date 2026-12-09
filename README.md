@@ -6,10 +6,10 @@
 
 **One pay-as-you-go balance across AI assistants, browser Web Studio, and unified REST API.**
 
-This repository provides the official public client manifests and companion agent skills for the hosted **Callmodels Remote MCP Server** (`https://mcp.callmodels.dev/mcp`). Connect once via browser OAuth 2.1—no API keys to copy, no local server dependencies to build, and no monthly subscriptions.
+This repository provides the official public client manifests and companion agent skills for the hosted **Callmodels Remote MCP Server** (`https://mcp.callmodels.dev/mcp`), exposing **55 public model IDs across 20 curated commercial families**. Connect once via Google OAuth 2.1—no API keys to copy, no local server dependencies to build, and no monthly subscriptions. Eligible new Google accounts receive **15 Free Starter Credits** on first browser OAuth connect (no card required; shared across interactive OAuth MCP and Web Studio, up to 8 Credits/task), and your first `$10+` top-up grants **1,000 + 50 Bonus = 1,050 Credits** (unlocking 4K/8K, flagship video, batch runs, and headless `Bearer sk-` API).
 
 - **Official MCP Registry ID:** `dev.callmodels/mcp`
-- **Remote MCP Endpoint:** `https://mcp.callmodels.dev/mcp` (Streamable HTTP `2025-06-18` / `2025-03-26` · OAuth 2.1 + PKCE S256)
+- **Remote MCP Endpoint:** `https://mcp.callmodels.dev/mcp` (Streamable HTTP `2025-06-18` / `2025-03-26` / `2024-11-05` · OAuth 2.1 + PKCE S256)
 - **Interactive Setup & Docs:** [callmodels.dev/mcp](https://callmodels.dev/mcp) · [callmodels.dev/docs/mcp](https://callmodels.dev/docs/mcp)
 - **Browser Web Studio (Zero-Config Fallback):** [callmodels.dev/models](https://callmodels.dev/models)
 
@@ -17,10 +17,10 @@ This repository provides the official public client manifests and companion agen
 
 ## Why Callmodels MCP?
 
-- **Curated Flagship Commercial Models:** Generate 2K/4K studio images (`Nano Banana Pro / 2.1`, `GPT Image 2.6`, `Seedream 5.5`, `Grok Imagine Image 2.0`), synced-audio cinema video (`Seedance 2.5`, `Grok Imagine Video 1.5`), native 2–3 speaker podcast & short-drama dialogue (`Seed Audio 1.0`), zero-shot cloned speech (`IndexTTS 2.0`), and full vocal/instrumental songs (`Suno V6`).
+- **20 Curated Flagship Commercial Families (55 Public IDs):** Generate up to 8K & native transparent PNG studio visuals (`Nano Banana 3 & 3 Upscale`, `Nano Banana Pro / 2.1`, `GPT Image 2.6`, `Seedream 5.5`, `Grok Imagine Image 2.0`), synced-audio cinema video up to 45s (`Alibaba Happy Wan 1.0 & Prime`, `Sand AI MAGI-2`, `BytePlus Seedance 2.5`, `xAI Grok Imagine Video 1.5`), all-in-one audio (`Seed Audio 1.5` 6-speaker dialogue + SRT subtitles, video scoring, 30-language video dubbing & 6-stem separation; `Seed Audio 1.0` 1–3 speaker dialogue), zero-shot cloned speech (`IndexTTS 2.0`), and full vocal/instrumental songs (`Suno V6`).
 - **Upfront Price Quotes & Spend Locks:** Every paid generation previews exact Credits (`estimate_cost`) and issues a single-use cryptographic `quote_token` so an agent can never loop or surprise-bill your wallet. Failed or timed-out tasks always settle at **`$0` (`0 Credits`)**.
-- **Web Chat + Local CLI Reference Uploads (`0 Credits`):** `prepare_upload` returns both a 15-minute zero-login **browser drag-and-drop page** (for Claude Web & ChatGPT Web) and one-line `curl` / PowerShell commands (for Codex, Claude Code, Cursor & Gemini CLI).
-- **30-Day Signed Result Links & Same-Wallet Web Studio:** Every output returns a 30-day HTTPS link on `files.callmodels.dev` ready for zero-copy multimodal chaining—and whenever your chat assistant hits usage limits, you can keep working in the browser [Web Studio](https://callmodels.dev/models) on the exact same balance (`$10` min top-up, `$1 = 100 Credits`, never expires, `0` per-seat fees).
+- **Web Chat + Local CLI Reference Uploads (`0 Credits`):** `prepare_upload` returns both a 15-minute zero-login **browser drag-and-drop page** (for Claude Web & ChatGPT Web, up to 50 MB) and one-line `curl` / PowerShell commands (for Codex, Claude Code, Cursor, Antigravity & Gemini CLI).
+- **30-Day Signed Result Links & Same-Wallet Web Studio:** Every output returns a 30-day HTTPS link on `files.callmodels.dev` ready for zero-copy multimodal chaining—and whenever your chat assistant hits usage limits, you can keep working in the browser [Web Studio](https://callmodels.dev/models) on the exact same balance (`15 Free Starter Credits` on OAuth connect; `$10` min top-up, `$1 = 100 Credits`, first `$10+` top-up yields `1,050 Credits`, never expires, `0` per-seat fees).
 
 ---
 
@@ -91,7 +91,19 @@ Install as a native Gemini CLI extension:
 gemini extensions install https://github.com/callmodels/mcp-plugin
 ```
 
-Then run `/mcp auth callmodels` inside Gemini CLI to authorize via browser OAuth 2.1.
+*(Or register MCP-only via `gemini mcp add --transport http callmodels https://mcp.callmodels.dev/mcp`.)* Then run `/mcp auth callmodels` inside Gemini CLI to authorize via browser OAuth 2.1.
+
+For **Google Antigravity**, add `callmodels` to `~/.gemini/config/mcp_config.json` and click **Connect** in the MCP Servers panel:
+
+```json
+{
+  "mcpServers": {
+    "callmodels": {
+      "url": "https://mcp.callmodels.dev/mcp"
+    }
+  }
+}
+```
 
 <details>
 <summary><strong>Other MCP Clients (VS Code, Windsurf, Cline) & Headless CI Bearer Keys</strong></summary>
@@ -109,7 +121,7 @@ For any Streamable HTTP MCP client, register `https://mcp.callmodels.dev/mcp` wi
 }
 ```
 
-For non-interactive backend scripts or CI environments without a browser, create a scoped `sk-...` key (with optional daily and per-task Credit caps) at [callmodels.dev/console/api-keys](https://callmodels.dev/console/api-keys) and pass it strictly in the HTTP header `Authorization: Bearer sk-...` (passing credentials in URL query parameters is rejected per RFC 6750 §2.3).
+For non-interactive backend scripts or CI environments without a browser, create a scoped `sk-...` key (with optional daily and per-task Credit caps) at [callmodels.dev/console/api-keys](https://callmodels.dev/console/api-keys) and pass it strictly in the HTTP header `Authorization: Bearer sk-...` (passing credentials in URL query parameters is rejected with `400 token_in_url_forbidden` per RFC 6750 §2.3).
 
 </details>
 
@@ -125,31 +137,38 @@ npx skills add callmodels/mcp-plugin -g -y
 
 | Skill | What It Teaches Your Assistant |
 | :--- | :--- |
-| **[`callmodels-studio`](skills/callmodels-studio/SKILL.md)** | 15-family model selection guide, exact tiered Credit quoting (`estimate_cost` + `quote_token`), zero-base64 reference uploads, and zero-copy 30-day URL chaining. |
-| **[`podcast-and-drama-audio`](skills/podcast-and-drama-audio/SKILL.md)** | Cast 1–3 preset or cloned voices (`@audio1`..`@audio3`) on `Seed Audio 1.0` to produce natural two-host podcasts and short-drama scenes, paired with optional `Suno V6` BGM and `Nano Banana Pro` cover art. |
-| **[`product-visual-and-video`](skills/product-visual-and-video/SKILL.md)** | E-commerce & launch workflow: lock product typography on a `Nano Banana Pro` 2K/4K still first, then zero-copy animate into synced-audio `Seedance 2.5` or `Grok Imagine Video 1.5` video. |
+| **[`callmodels-studio`](skills/callmodels-studio/SKILL.md)** | 20-family (55 public ID) model selection guide, exact tiered Credit quoting (`estimate_cost` + `quote_token`), zero-base64 reference uploads, and zero-copy 30-day URL chaining. |
+| **[`podcast-and-drama-audio`](skills/podcast-and-drama-audio/SKILL.md)** | Produce 2–6 speaker podcasts and short-drama scenes on `Seed Audio 1.5` (up to 6 min / 6 voices + SRT/JSONL subtitles & built-in SFX/BGM) or `Seed Audio 1.0` (1–3 voices), paired with optional `Suno V6` BGM and `Nano Banana Pro` cover art. |
+| **[`product-visual-and-video`](skills/product-visual-and-video/SKILL.md)** | E-commerce & launch workflow: lock product typography or transparent-PNG / 8K masters on `Nano Banana 3` (`& 3 Upscale`) or `Nano Banana Pro`, then zero-copy animate into synced-audio `Happy Wan 1.0 / Prime`, `MAGI-2`, `Seedance 2.5`, or `Grok Imagine Video 1.5` video. |
 
 ---
 
 ## Live Model Lineup & Starting Rates (`$1.00 = 100 Credits`)
 
-Connecting and calling read/upload/estimate tools (`get_balance`, `list_models`, `get_model`, `estimate_cost`, `prepare_upload`, `get_task`) is **100% free (`0 Credits`)**. Paid generation draws from your non-expiring Callmodels balance (from `$10`):
+Connecting and calling read/upload/estimate tools (`get_balance`, `list_models`, `get_model`, `estimate_cost`, `prepare_upload`, `get_task`) is **100% free (`0 Credits`)**. Eligible new Google accounts receive **15 Free Starter Credits** upon OAuth connect, and paid top-ups draw from a non-expiring Callmodels balance (from `$10`; first `$10+` top-up yields `1,050 Credits`):
 
-| Modality | Model Family | Highlights | Starting Rate |
-| :--- | :--- | :--- | :--- |
-| **Image** | **Google Nano Banana Pro** | Native 2K/4K studio visuals, sharp label text, 1–14 refs (`$0` ref fee) | `$0.0390 / img` (2K) |
-| **Image** | **Google Nano Banana 2.1** | Fast 1K–4K generation, 14 ratios incl. `4:1` & `8:1`, 1–14 refs included | `$0.0220 / img` (1K) |
-| **Image** | **OpenAI GPT Image 2.6** | `Flare` (speed, masks, GIFs) & `Sunburst` (4K studio typography) | `~$0.0139 / img` est. |
-| **Image** | **BytePlus Seedream 5.5** | Deterministic flat-rate photography & transparent PNG cutouts (`1.5K` = `1K` rate) | `$0.0200 / img` |
-| **Image** | **xAI Grok Imagine Image 2.0** | Cinematic lighting, mobile `9:19.5`/`9:20`, `n=1..10` batch variants | `$0.0375 / img` |
-| **Video** | **BytePlus Seedance 2.5** | 4–30s up to 4K across 6 modes (T2V, I2V, R2V, Edit, Extend, Draft) + audio | `$0.1264 / s` |
-| **Video** | **BytePlus Seedance 2.5 Flash** | High-speed 4–30s 480p/720p narrative clips with free synced audio | `$0.0830 / s` |
-| **Video** | **BytePlus Seedance 2.0** | `Fast` economy 480p/720p & `Standard` native `1080p` / `4k` (4–15s + audio) | `$0.0498 / s` |
-| **Video** | **xAI Grok Imagine Video 1.5** | 1–15s clips with native synced audio & up to 14 ref images (`$0` ref fee) | `$0.0180 / s` |
-| **Video** | **Seedance 2.0 Mini / 1.0 Pro Fast** | Rapid storyboarding (`2.0 Mini` with audio; `1.0 Pro Fast` 2–12s silent) | `$0.0079–$0.0226 / s` |
-| **Audio** | **BytePlus Seed Audio 1.0** | Native 1–3 speaker podcast & drama dialogue (`@audio1..3`), 288 presets + WAV/MP3 cloning | `$0.0045 / s` (`5s` min) |
-| **Audio** | **IndexTeam IndexTTS 2.0** | Zero-shot 24 kHz WAV voice cloning from 3–30s sample + 9 emotion presets | `$0.0012 / s` (`5s` min) |
-| **Music** | **Suno V6 (`v6` / `mini` / `wild`)** | Up to **2 full vocal or instrumental songs** + cover art & lyrics per call | `$0.0700 / call` (`2 songs`) |
+| Modality | Model Family | IDs | Highlights | Starting Rate |
+| :--- | :--- | :---: | :--- | :--- |
+| **Image** | **Google Nano Banana 3** (`& 3 Upscale`) | 2 | 1K–8K studio generation, native transparent RGBA PNG (`+$0`), 15 ratios (`4:1`/`8:1`), 14 refs + `mask_url`; batch 1–14 image 2K/4K/8K upscaling | `$0.0500 / img` (1K) · Upscale `$0.0600` (2K) |
+| **Image** | **Google Nano Banana Pro** | 1 | Native 1K/2K/4K studio visuals, sharp label text, 1–14 refs (`$0` ref fee) | `$0.0390 / img` (1K/2K) |
+| **Image** | **Google Nano Banana 2.1** | 1 | Fast 1K–4K generation, 14 ratios incl. `4:1` & `8:1`, 1–14 refs included | `$0.0220 / img` (1K) |
+| **Image** | **OpenAI GPT Image 2.6 Flare** | 1 | Fast token-metered generation, `mask_url` inpainting, transparent PNG & animated GIFs (up to 16 refs) | `~$0.0139 / img` est. |
+| **Image** | **OpenAI GPT Image 2.6 Sunburst** | 1 | High-detail 4K studio typography, materials & multi-reference composition (up to 16 refs) | `~$0.0139 / img` est. |
+| **Image** | **BytePlus Seedream 5.5** | 1 | Deterministic flat-rate photography & transparent PNG cutouts (`1.5K` = `1K` rate) | `$0.0200 / img` (1K/1.5K) |
+| **Image** | **xAI Grok Imagine Image 2.0** | 1 | Cinematic lighting, mobile `9:19.5`/`9:20`, `n=1..10` batch variants | `$0.0375 / img` (1K low) |
+| **Video** | **Alibaba Happy Wan 1.0** | 5 | 5 modes (T2V, I2V, R2V, Edit, Extend), **2–45s** or `duration: -1`, 480p–1080p, free synced audio, up to 50 img + 10 vid + 10 audio refs | `$0.0540 / s` (480p) |
+| **Video** | **Alibaba Happy Wan 1.0 Prime** | 5 | Flagship 5-mode cinema quality & physics, **2–45s**, free synced audio; input reference videos billed at **0.6×** on R2V/Edit/Extend | `$0.0810 / s` (480p) |
+| **Video** | **Sand AI MAGI-2** | 3 | 3 modes (T2V, I2V, R2V), 4–30s native 1080p cinema with free synced audio & up to 20 multimodal refs (`$0` ref surcharge) | `$0.1000 / s` (1080p) |
+| **Video** | **BytePlus Seedance 2.5** | 6 | 4–30s up to 4K across 6 modes (T2V, I2V, R2V, Edit, Extend, Draft) + free synced audio | `$0.1264 / s` (480p) |
+| **Video** | **BytePlus Seedance 2.5 Flash** | 5 | High-speed 4–30s 480p/720p narrative clips across 5 modes with free synced audio | `$0.0830 / s` (480p) |
+| **Video** | **BytePlus Seedance 2.0** (`Fast` & `Standard`) | 6 | `Fast` economy 480p/720p & `Standard` native `1080p` / `4k` (4–15s + synced audio) | `$0.0498 / s` (Fast 480p) |
+| **Video** | **xAI Grok Imagine Video 1.5** | 3 | 1–15s clips with native synced audio & up to 14 ref images (`$0` ref fee) | `$0.0180 / s` (480p) |
+| **Video** | **BytePlus Seedance 2.0 Mini** | 3 | Fast storyboard & preview clips (4–15s) with synced audio across T2V, I2V & R2V | `$0.0226 / s` (480p) |
+| **Video** | **BytePlus Seedance 1.0 Pro Fast** | 2 | Lightweight 2–12s silent T2V & I2V storyboarding and layout testing | `$0.0110 / s` |
+| **Audio** | **BytePlus Seed Audio 1.5** (4-Mode Suite) | 4 | Up to 6-min / 6-voice speech+SFX+BGM & SRT/JSONL (`$0.0015/s`), video-to-audio (`$0.0090/s`), 30-lang video dubbing (`$0.0060/s`) & 6-stem split (`$0.0005/s/stem`) | `$0.0015 / s` (Speech) |
+| **Audio** | **BytePlus Seed Audio 1.0** | 1 | Native 1–3 speaker podcast & drama dialogue (`@audio1..3`), 288 presets + WAV/MP3 cloning | `$0.0045 / s` (`5s` min) |
+| **Audio** | **IndexTeam IndexTTS 2.0** | 1 | Zero-shot 24 kHz WAV voice cloning from 3–30s sample + 9 emotion presets | `$0.0012 / s` (`5s` min) |
+| **Music** | **Suno V6** (`v6` / `mini` / `wild`) | 3 | Up to **2 full vocal or instrumental songs** + cover art & lyrics per call | `$0.0700 / call` (`2 songs`) |
 
 Full live rate schedule and interactive cost calculator: [callmodels.dev/pricing](https://callmodels.dev/pricing)
 
@@ -159,18 +178,18 @@ Full live rate schedule and interactive cost calculator: [callmodels.dev/pricing
 
 | Tool | Scope | Cost | Description |
 | :--- | :--- | :--- | :--- |
-| `list_models` | `models:read` | `0 Credits` | Search and filter all live image, video, dialogue, voice, and music models |
+| `list_models` | `models:read` | `0 Credits` | Search and filter all 55 live image, video, dialogue, dubbing, voice, and music models |
 | `get_model` | `models:read` | `0 Credits` | Inspect exact JSON Schema parameters, preset voices, and tiered Credit rates |
-| `estimate_cost` | `models:read` | `0 Credits` | Preview exact/hold Credits and mint a 24h single-submission `quote_token` |
-| `generate_image` | `tasks:write` | Metered | Generate or edit studio images (single or `1..20` batch) |
-| `generate_video` | `tasks:write` | Metered | Render text/image/reference-to-video, edit, extend, or upgrade drafts |
-| `generate_audio` | `tasks:write` | Metered | Synthesize multi-speaker dialogue (`seed-audio-1.0`), cloned speech (`indextts-2.0`), or songs (`suno-v6`) |
-| `get_task` | `tasks:read` | `0 Credits` | Inline-poll `task_id` or up to 50 `task_ids` for 30-day signed result URLs |
-| `list_tasks` | `tasks:read` | `0 Credits` | Browse cursor-paginated task history by status, modality, or model |
-| `get_balance` | `credits:read` | `0 Credits` | Check wallet balance plus sub-key daily and per-task Credit caps |
-| `upload_file` | `uploads:write` | `0 Credits` | Ingest a public HTTPS `source_url` (with 48h SHA-256 deduplication) |
-| `prepare_upload` | `uploads:write` | `0 Credits` | Mint 15m zero-key browser drag-and-drop URL + CLI `curl`/PowerShell upload commands |
-| `get_upload` | `uploads:write` | `0 Credits` | Check browser upload status and retrieve verified 24h reference URLs |
+| `estimate_cost` | `models:read` | `0 Credits` | Preview exact/hold Credits (single or `1..20` batch) and mint a 24h single-submission `quote_token` |
+| `generate_image` | `tasks:write` | Metered | Generate, edit, or upscale commercial images up to 8K & transparent PNG (`Nano Banana 3 / 3 Upscale / Pro / 2.1`, `GPT Image 2.6`, `Seedream 5.5`, `Grok`) |
+| `generate_video` | `tasks:write` | Metered | Render text/image/reference-to-video, edit, extend, or upgrade drafts (`Happy Wan 1.0 / Prime` up to 45s, `MAGI-2`, `Seedance`, `Grok Video 1.5`) |
+| `generate_audio` | `tasks:write` | Metered | Speech/SFX/BGM + SRT, video scoring, 30-lang video dubbing & stem separation (`seed-audio-1.5*`), 1–3 speaker dialogue (`seed-audio-1.0`), voice cloning (`indextts-2.0`), or 2 full songs/call (`suno-v6`) |
+| `get_task` | `tasks:read` | `0 Credits` | Inline-poll `task_id` or up to 50 `task_ids` (`wait_seconds` up to 25s) for 30-day signed result URLs |
+| `list_tasks` | `tasks:read` | `0 Credits` | Browse cursor-paginated task history by status, modality, model, or channel |
+| `get_balance` | `credits:read` | `0 Credits` | Check wallet available/held Credits plus sub-key daily and per-task Credit caps |
+| `upload_file` | `uploads:write` | `0 Credits` | Ingest `base64_data` (<= 10 MB) or a public HTTPS `source_url` with 48h SHA-256 deduplication |
+| `prepare_upload` | `uploads:write` | `0 Credits` | Mint 15m zero-key browser drag-and-drop URL + CLI `curl`/PowerShell upload commands (<= 50 MB) |
+| `get_upload` | `uploads:write` | `0 Credits` | Check browser upload status and retrieve verified 24h reference URLs + media duration |
 
 ---
 

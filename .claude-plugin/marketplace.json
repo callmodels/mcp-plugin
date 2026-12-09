@@ -5,13 +5,13 @@
     "url": "https://callmodels.dev"
   },
   "metadata": {
-    "description": "Official Callmodels remote MCP connector and multi-model creative studio skills — 4K images, synced-audio video, two-speaker podcast dialogue, voice cloning, and full Suno songs on one pay-as-you-go balance."
+    "description": "Official Callmodels remote MCP connector and 20-family studio skills — 8K & transparent PNG images, up to 45s synced-audio video, video scoring, 30-lang dubbing, multi-speaker podcasts, and full Suno songs on one pay-as-you-go balance (15 Free Starter Credits on OAuth connect)."
   },
   "plugins": [
     {
       "name": "callmodels",
       "source": "./",
-      "description": "Connect Callmodels Remote MCP via OAuth 2.1 (zero API keys) with upfront price quotes, dual-mode media uploads, and guided studio workflows."
+      "description": "Connect Callmodels Remote MCP via OAuth 2.1 (15 Free Starter Credits, zero API keys) for 8K/transparent PNG images, up to 45s synced-audio video, video scoring & 30-lang dubbing, podcasts, and Suno music with upfront price quotes."
     }
   ]
 }
