@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "dev.callmodels/mcp",
   "title": "Callmodels",
-  "description": "4K images (Nano Banana), synced-audio video, Suno music & podcast dialogue. Pay as you go.",
-  "version": "1.0.0",
+  "description": "8K/transparent images (Nano Banana 3), 45s video, dubbing, podcasts & Suno. 15 free Credits.",
+  "version": "1.1.0",
   "websiteUrl": "https://callmodels.dev/mcp",
   "repository": {
     "url": "https://github.com/callmodels/mcp-plugin",
