@@ -1,6 +1,6 @@
 {
   "name": "callmodels-mcp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Official Callmodels MCP CLI, OAuth 2.1 login & studio skills for Nano Banana 3 (8K & transparent PNG), 45s synced-audio video, 30-language video dubbing, voice cloning & Suno V6 music across Claude, Claude Code, Antigravity & Cursor.",
   "type": "module",
   "bin": {

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "nano-banana-3-mcp"
-version = "1.1.1"
+version = "1.1.2"
 description = "Google Nano Banana 3 MCP server (1K–8K, transparent RGBA PNG & batch upscale), OAuth 2.1 CLI & UI asset skill for Claude, Claude Code, Google Antigravity & Cursor (15 Free Starter Credits)."
 readme = "README.md"
 license = { file = "LICENSE" }

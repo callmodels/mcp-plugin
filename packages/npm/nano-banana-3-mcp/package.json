@@ -1,6 +1,6 @@
 {
   "name": "nano-banana-3-mcp",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Nano Banana 3 MCP server, OAuth 2.1 CLI & transparent PNG UI asset skill for Claude, Claude Code, Google Antigravity, Cursor & Codex (15 Free Starter Credits, no GCP card required).",
   "type": "module",
   "bin": {

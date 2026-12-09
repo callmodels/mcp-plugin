@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "callmodels-mcp"
-version = "1.1.1"
+version = "1.1.2"
 description = "Callmodels MCP server & OAuth 2.1 CLI: Nano Banana 3 8K/transparent PNG, 45s video, dubbing, podcasts and Suno music for Claude, Claude Code, Antigravity, Cursor & Codex (15 Free Starter Credits)."
 readme = "README.md"
 license = { file = "LICENSE" }

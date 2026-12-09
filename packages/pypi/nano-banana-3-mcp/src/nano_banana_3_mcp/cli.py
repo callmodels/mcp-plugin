@@ -1121,7 +1121,7 @@ def run_cli(argv: list[str] | None = None, package_bin: str = DEFAULT_PACKAGE_BI
 
 
 def main() -> None:
-    raise SystemExit(run_cli(package_bin="nano-banana-mcp"))
+    raise SystemExit(run_cli(package_bin=DEFAULT_PACKAGE_BIN))
 
 
 if __name__ == "__main__":
