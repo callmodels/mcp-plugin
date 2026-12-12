@@ -7,6 +7,15 @@ import path from 'node:path';
 
 // Each published package self-identifies from its own package.json, so the same
 // runtime can be shipped as nano-banana-3-mcp or callmodels-mcp without edits.
+const SELF_PACKAGE_VERSION = (() => {
+  try {
+    const pkgPath = new URL('../package.json', import.meta.url);
+    return JSON.parse(fs.readFileSync(pkgPath, 'utf8')).version || '0.0.0';
+  } catch {
+    return '0.0.0';
+  }
+})();
+
 const SELF_PACKAGE_NAME = (() => {
   try {
     const pkgPath = new URL('../package.json', import.meta.url);
@@ -1011,7 +1020,7 @@ function parseFlags(argv) {
 }
 
 export function formatHelpText(packageBin = 'nano-banana-3-mcp') {
-  return `Callmodels & Nano Banana 3 MCP CLI (${packageBin} v1.1.0)
+  return `Callmodels & Nano Banana 3 MCP CLI (${packageBin} v${SELF_PACKAGE_VERSION})
 Remote Streamable HTTP MCP: https://mcp.callmodels.dev/mcp (OAuth 2.1 · 15 Free Starter Credits)
 
 Usage:
