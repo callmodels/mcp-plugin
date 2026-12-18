@@ -1,5 +1,7 @@
 # Callmodels MCP Plugin & Studio Skills
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-callmodels-mcp-plugin-a9ba78ed/badge.svg)](https://www.tensorblock.co/mcp/servers/github-callmodels-mcp-plugin-a9ba78ed)
+
 <p align="left">
   <img src="assets/callmodels-icon.png" alt="Callmodels" width="64" height="64" />
 </p>
